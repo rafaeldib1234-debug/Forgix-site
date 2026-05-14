@@ -1,0 +1,2159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forgix — Design Studio</title>
+<meta name="description" content="Sites premium para clínicas, restaurantes e negócios locais. Design cinematográfico, mensalidade fixa, sem dor de cabeça.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #000000;
+  --bg-soft: #0A0A0A;
+  --bg-card: #121212;
+  --bg-elevated: #1A1A1A;
+  --text: #FFFFFF;
+  --text-soft: rgba(255,255,255,0.7);
+  --text-muted: rgba(255,255,255,0.45);
+  --champagne: #D4AF7C;
+  --champagne-bright: #EAC79D;
+  --champagne-dark: #A88A5C;
+  --border: rgba(255,255,255,0.08);
+  --border-strong: rgba(255,255,255,0.15);
+  --whatsapp: #25D366;
+  --whatsapp-dark: #1FAD52;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+
+::selection { background: var(--champagne); color: var(--bg); }
+
+/* INTRO */
+.intro-overlay {
+  position: fixed; inset: 0;
+  background: var(--bg);
+  z-index: 9999;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+  animation: intro-fadeout 0.8s cubic-bezier(0.7, 0, 0.3, 1) forwards;
+  animation-delay: 2.8s;
+}
+.intro-content { text-align: center; }
+.intro-logo {
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(64px, 13vw, 160px);
+  color: var(--text);
+  letter-spacing: -0.02em;
+  display: flex; align-items: baseline; justify-content: center;
+  font-style: italic;
+}
+.intro-logo span {
+  display: inline-block; opacity: 0; transform: translateY(40px);
+  animation: typewriter 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.intro-logo span:nth-child(1) { animation-delay: 0.3s; }
+.intro-logo span:nth-child(2) { animation-delay: 0.45s; }
+.intro-logo span:nth-child(3) { animation-delay: 0.6s; }
+.intro-logo span:nth-child(4) { animation-delay: 0.75s; }
+.intro-logo span:nth-child(5) { animation-delay: 0.9s; }
+.intro-logo span:nth-child(6) { animation-delay: 1.05s; }
+.intro-dot {
+  color: var(--champagne); opacity: 0; transform: scale(0);
+  animation: dot-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  animation-delay: 1.25s;
+}
+.intro-tagline {
+  font-family: 'Inter', sans-serif; font-size: 11px;
+  color: rgba(255,255,255,0.4); letter-spacing: 0.5em;
+  text-transform: uppercase; margin-top: 32px;
+  opacity: 0; animation: intro-tagline 0.6s ease forwards;
+  animation-delay: 1.5s; font-weight: 500;
+}
+.intro-loader {
+  position: absolute; bottom: 80px; left: 50%;
+  transform: translateX(-50%);
+  width: 200px; height: 1px;
+  background: rgba(255,255,255,0.1);
+  overflow: hidden;
+}
+.intro-loader::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: var(--champagne);
+  transform: translateX(-100%);
+  animation: loader 2.5s cubic-bezier(0.7, 0, 0.3, 1) forwards;
+  animation-delay: 0.3s;
+}
+@keyframes loader { to { transform: translateX(0); } }
+@keyframes typewriter { to { opacity: 1; transform: translateY(0); } }
+@keyframes dot-pop { to { opacity: 1; transform: scale(1); } }
+@keyframes intro-tagline { to { opacity: 1; } }
+@keyframes intro-fadeout { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+.intro-overlay.hidden { display: none; }
+body.intro-loading { overflow: hidden; }
+
+.scroll-progress { position: fixed; top: 0; left: 0; width: 0%; height: 2px; background: var(--champagne); z-index: 101; transition: width 0.1s ease-out; box-shadow: 0 0 10px rgba(212,175,124,0.5); }
+
+/* CURSOR GLOW */
+.cursor-glow {
+  position: fixed;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212,175,124,0.06) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+@media (hover: hover) { body.loaded .cursor-glow { opacity: 1; } }
+
+h1, h2, h3, h4 { font-family: 'Instrument Serif', serif; font-weight: 400; letter-spacing: -0.01em; line-height: 1; color: var(--text); }
+
+.container { max-width: 1320px; margin: 0 auto; padding: 0 32px; position: relative; z-index: 2; }
+
+/* GRAIN TEXTURE OVERLAY */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+}
+
+/* NAVBAR */
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(24px) saturate(180%);
+  z-index: 100; padding: 24px 0;
+  border-bottom: 1px solid var(--border);
+  transition: all 0.4s ease;
+}
+.navbar.scrolled { padding: 16px 0; background: rgba(0,0,0,0.92); box-shadow: 0 4px 24px rgba(0,0,0,0.3); }
+.nav-wrap { display: flex; justify-content: space-between; align-items: center; max-width: 1320px; margin: 0 auto; padding: 0 32px; }
+.logo {
+  font-family: 'Instrument Serif', serif;
+  font-size: 28px; color: var(--text);
+  text-decoration: none; letter-spacing: -0.02em;
+  font-style: italic;
+}
+.logo .dot { color: var(--champagne); }
+.nav-links { display: flex; gap: 40px; list-style: none; align-items: center; }
+.nav-links a { color: var(--text-soft); text-decoration: none; font-weight: 400; font-size: 14px; transition: color 0.2s; position: relative; }
+.nav-links a:not(.nav-cta)::after {
+  content: ''; position: absolute;
+  bottom: -6px; left: 0;
+  width: 0; height: 1px;
+  background: var(--champagne);
+  transition: width 0.3s ease;
+}
+.nav-links a:not(.nav-cta):hover { color: var(--text); }
+.nav-links a:not(.nav-cta):hover::after { width: 100%; }
+.nav-cta {
+  background: var(--champagne); color: var(--bg) !important;
+  padding: 12px 24px; border-radius: 100px;
+  font-weight: 600 !important; font-size: 13px !important;
+  transition: all 0.3s !important; letter-spacing: 0.02em;
+}
+.nav-cta::after { display: none; }
+.nav-cta:hover { background: var(--champagne-bright); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(212,175,124,0.3); }
+.menu-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; width: 40px; height: 40px; flex-direction: column; justify-content: center; align-items: center; gap: 5px; }
+.menu-toggle span { display: block; width: 24px; height: 2px; background: var(--champagne); transition: all 0.3s ease; }
+.menu-toggle.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-toggle.active span:nth-child(2) { opacity: 0; }
+.menu-toggle.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.mobile-menu { position: fixed; inset: 0; background: var(--bg); z-index: 99; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
+.mobile-menu.active { opacity: 1; pointer-events: all; }
+.mobile-menu ul { list-style: none; text-align: center; }
+.mobile-menu ul li { margin: 24px 0; opacity: 0; transform: translateY(20px); transition: all 0.4s ease; }
+.mobile-menu.active ul li { opacity: 1; transform: translateY(0); }
+.mobile-menu.active ul li:nth-child(1) { transition-delay: 0.1s; }
+.mobile-menu.active ul li:nth-child(2) { transition-delay: 0.15s; }
+.mobile-menu.active ul li:nth-child(3) { transition-delay: 0.2s; }
+.mobile-menu.active ul li:nth-child(4) { transition-delay: 0.25s; }
+.mobile-menu.active ul li:nth-child(5) { transition-delay: 0.3s; }
+.mobile-menu ul a { font-family: 'Instrument Serif', serif; color: var(--text); text-decoration: none; font-size: 42px; font-style: italic; }
+
+/* ====== HERO CINEMATOGRÁFICO ====== */
+.hero {
+  min-height: 100vh; position: relative; overflow: hidden;
+  display: flex; align-items: center;
+  padding: 140px 0 80px;
+}
+
+.hero-bg {
+  position: absolute; inset: 0;
+  background-image: url('https://images.pexels.com/photos/196645/pexels-photo-196645.jpeg?auto=compress&cs=tinysrgb&w=1920');
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+  filter: brightness(0.35) saturate(0.8);
+  animation: hero-zoom 25s ease-in-out infinite alternate;
+}
+
+@keyframes hero-zoom {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.1); }
+}
+
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: 
+    linear-gradient(180deg, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.6) 50%, rgba(0,0,0,0.95) 100%),
+    radial-gradient(circle at 75% 35%, rgba(212,175,124,0.15) 0%, transparent 50%);
+  z-index: 1;
+}
+
+.hero-vignette {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,0.7) 100%);
+  z-index: 1; pointer-events: none;
+}
+
+.hero-content { position: relative; z-index: 2; width: 100%; }
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.hero-text { position: relative; }
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 10px 20px;
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(212,175,124,0.3);
+  border-radius: 100px;
+  color: var(--text); font-size: 11px; font-weight: 500;
+  letter-spacing: 0.25em; text-transform: uppercase;
+  margin-bottom: 40px;
+  animation: fadeInUp 1s ease 0.3s backwards;
+}
+.hero-badge .dot { width: 8px; height: 8px; background: var(--champagne); border-radius: 50%; animation: pulse-cham 2s infinite; }
+@keyframes pulse-cham {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(212,175,124,0.6); }
+  50% { opacity: 0.7; box-shadow: 0 0 0 12px rgba(212,175,124,0); }
+}
+
+.hero h1 {
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(56px, 8.5vw, 130px);
+  color: var(--text); line-height: 0.92;
+  letter-spacing: -0.03em; margin-bottom: 32px;
+  font-weight: 400;
+  animation: fadeInUp 1s ease 0.5s backwards;
+}
+.hero h1 .italic { font-style: italic; color: var(--champagne); }
+
+.hero-description {
+  font-size: 19px; color: var(--text-soft);
+  max-width: 520px; line-height: 1.6;
+  margin-bottom: 40px;
+  animation: fadeInUp 1s ease 0.7s backwards;
+}
+
+.hero-cta {
+  display: flex; gap: 16px; flex-wrap: wrap;
+  animation: fadeInUp 1s ease 0.9s backwards;
+}
+
+.hero-guarantee {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
+  padding: 10px 16px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  font-size: 13px;
+  color: var(--text-soft);
+  animation: fadeInUp 1s ease 1.1s backwards;
+}
+.hero-guarantee svg {
+  color: var(--champagne);
+  flex-shrink: 0;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 18px 32px; border-radius: 100px;
+  font-weight: 600; font-size: 14px;
+  text-decoration: none; transition: all 0.4s ease;
+  cursor: pointer; border: none; font-family: inherit;
+  position: relative; overflow: hidden;
+  letter-spacing: 0.02em;
+}
+.btn-primary { background: var(--champagne); color: var(--bg); }
+.btn-primary::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  transform: translateX(-100%); transition: transform 0.6s;
+}
+.btn-primary:hover::before { transform: translateX(100%); }
+.btn-primary:hover { background: var(--champagne-bright); transform: translateY(-2px); color: var(--bg); box-shadow: 0 12px 32px rgba(212,175,124,0.4); }
+.btn-outline { background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); color: var(--text); border: 1px solid rgba(255,255,255,0.2); }
+.btn-outline:hover { background: rgba(255,255,255,0.1); border-color: var(--champagne); color: var(--champagne); }
+.btn-whatsapp { background: var(--whatsapp); color: white; }
+.btn-whatsapp:hover { background: var(--whatsapp-dark); transform: translateY(-2px); color: white; }
+
+/* HERO VISUAL - 3 DEVICES */
+.hero-visual {
+  position: relative;
+  height: 600px;
+  perspective: 1500px;
+  animation: fadeInUp 1.2s ease 0.8s backwards;
+}
+
+.mockup-laptop {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%) rotateY(-10deg) rotateX(6deg);
+  width: 100%;
+  max-width: 540px;
+  aspect-ratio: 16/10;
+  z-index: 2;
+  animation: laptop-float 6s ease-in-out infinite;
+}
+
+@keyframes laptop-float {
+  0%, 100% { transform: translate(-50%, -50%) rotateY(-10deg) rotateX(6deg) translateY(0); }
+  50% { transform: translate(-50%, -50%) rotateY(-10deg) rotateX(6deg) translateY(-16px); }
+}
+
+.mockup-laptop-screen {
+  position: absolute; inset: 0;
+  background: var(--bg-card);
+  border-radius: 12px;
+  border: 2px solid rgba(212,175,124,0.2);
+  overflow: hidden;
+  box-shadow: 
+    0 50px 100px rgba(0,0,0,0.6),
+    0 0 80px rgba(212,175,124,0.25);
+}
+
+.mockup-laptop-screen::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 80px; height: 12px;
+  background: var(--bg-card);
+  border-radius: 0 0 8px 8px;
+  z-index: 3;
+}
+
+.mockup-bar {
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 26px;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(10px);
+  display: flex; align-items: center;
+  padding: 0 12px; gap: 6px;
+  z-index: 2;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.mockup-dot { width: 7px; height: 7px; border-radius: 50%; }
+.mockup-dot:nth-child(1) { background: #FF5F57; }
+.mockup-dot:nth-child(2) { background: #FFBD2E; }
+.mockup-dot:nth-child(3) { background: #28C840; }
+
+.mockup-url {
+  flex: 1;
+  background: rgba(255,255,255,0.05);
+  height: 13px; border-radius: 4px;
+  margin-left: 12px;
+  display: flex; align-items: center;
+  padding: 0 8px;
+  font-size: 8px;
+  color: rgba(255,255,255,0.5);
+  font-family: 'Inter', sans-serif;
+}
+
+.mockup-laptop .mockup-content {
+  position: absolute;
+  top: 26px; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(135deg, #0F2942 0%, #1B3D5C 100%);
+  overflow: hidden;
+}
+
+.mockup-laptop .mockup-content::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 70%;
+  transform: translate(-50%, -50%);
+  width: 250px; height: 250px;
+  background: radial-gradient(circle, rgba(212,175,124,0.3) 0%, transparent 60%);
+}
+
+.mockup-laptop .mockup-fake-content {
+  position: absolute; inset: 0;
+  padding: 24px 32px;
+  display: flex; flex-direction: column;
+  justify-content: flex-end;
+}
+
+.mockup-fake-badge {
+  display: inline-block; width: fit-content;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 100px;
+  padding: 4px 10px; font-size: 7px;
+  color: rgba(255,255,255,0.8);
+  letter-spacing: 0.2em;
+  font-family: 'Inter', sans-serif;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.mockup-fake-title {
+  font-family: 'Instrument Serif', serif;
+  font-size: 28px; color: white;
+  line-height: 0.95; letter-spacing: -0.02em;
+  margin-bottom: 10px;
+}
+.mockup-fake-title .italic-cham { font-style: italic; color: var(--champagne); }
+
+.mockup-fake-desc {
+  font-size: 7px; color: rgba(255,255,255,0.5);
+  max-width: 200px; line-height: 1.4;
+  margin-bottom: 12px;
+}
+
+.mockup-fake-btns { display: flex; gap: 6px; }
+.mockup-fake-btn { font-size: 7px; padding: 4px 10px; border-radius: 100px; font-family: 'Inter', sans-serif; font-weight: 600; }
+.mockup-fake-btn-primary { background: white; color: #0A0E1A; }
+.mockup-fake-btn-outline { background: transparent; border: 1px solid rgba(255,255,255,0.2); color: white; }
+
+/* TABLET */
+.mockup-tablet {
+  position: absolute;
+  top: 5%; left: -8%;
+  width: 200px; height: 280px;
+  background: var(--bg);
+  border-radius: 16px;
+  border: 2px solid rgba(212,175,124,0.15);
+  box-shadow: 
+    0 30px 60px rgba(0,0,0,0.5),
+    0 0 50px rgba(212,175,124,0.15);
+  overflow: hidden;
+  transform: rotate(-8deg);
+  z-index: 1;
+  animation: tablet-float 7s ease-in-out infinite;
+}
+@keyframes tablet-float {
+  0%, 100% { transform: rotate(-8deg) translateY(0); }
+  50% { transform: rotate(-8deg) translateY(-18px); }
+}
+.mockup-tablet-content {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, #1A0F0A 0%, #2A1C15 100%);
+  padding: 20px 18px 16px;
+  display: flex; flex-direction: column;
+  justify-content: flex-end;
+}
+.mockup-tablet-content::before {
+  content: '';
+  position: absolute;
+  top: 40%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%; height: 80%;
+  background: radial-gradient(circle, rgba(177,78,63,0.3) 0%, transparent 70%);
+}
+.mockup-tablet-badge {
+  display: inline-block; width: fit-content;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 100px;
+  padding: 3px 8px; font-size: 6px;
+  color: rgba(255,255,255,0.7);
+  letter-spacing: 0.2em;
+  font-family: 'Inter', sans-serif;
+  text-transform: uppercase;
+  margin-bottom: 10px; position: relative;
+}
+.mockup-tablet-title {
+  font-family: 'Instrument Serif', serif;
+  font-size: 18px; color: white;
+  line-height: 0.95; margin-bottom: 8px;
+  position: relative;
+}
+.mockup-tablet-title .italic-tc { font-style: italic; color: #B14E3F; }
+.mockup-tablet-btn {
+  display: inline-block; width: fit-content;
+  background: #B14E3F; color: white;
+  padding: 4px 10px; border-radius: 100px;
+  font-size: 6px; font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  position: relative;
+}
+
+/* PHONE */
+.mockup-phone {
+  position: absolute;
+  bottom: 0; right: -2%;
+  width: 140px; height: 290px;
+  background: #0A0908;
+  border-radius: 24px;
+  border: 2px solid rgba(212,175,124,0.2);
+  box-shadow: 
+    0 30px 60px rgba(0,0,0,0.5),
+    0 0 50px rgba(212,175,124,0.2);
+  overflow: hidden;
+  transform: rotate(8deg);
+  animation: phone-float 5s ease-in-out infinite;
+  z-index: 3;
+}
+@keyframes phone-float {
+  0%, 100% { transform: rotate(8deg) translateY(0); }
+  50% { transform: rotate(8deg) translateY(-14px); }
+}
+.mockup-phone::before {
+  content: '';
+  position: absolute;
+  top: 6px; left: 50%;
+  transform: translateX(-50%);
+  width: 36px; height: 5px;
+  background: #000;
+  border-radius: 100px;
+  z-index: 3;
+}
+.mockup-phone-content {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, #0A0908 0%, #1A1816 100%);
+  padding: 24px 14px 14px;
+  display: flex; flex-direction: column;
+  justify-content: flex-end;
+}
+.mockup-phone-content::before {
+  content: '';
+  position: absolute;
+  top: 30%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%; height: 80%;
+  background: radial-gradient(circle, rgba(201,166,88,0.3) 0%, transparent 70%);
+}
+.mockup-phone-badge {
+  display: inline-block; width: fit-content;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 100px;
+  padding: 3px 8px; font-size: 5px;
+  color: rgba(255,255,255,0.7);
+  letter-spacing: 0.2em;
+  font-family: 'Inter', sans-serif;
+  text-transform: uppercase;
+  margin-bottom: 8px; position: relative;
+}
+.mockup-phone-title {
+  font-family: 'Instrument Serif', serif;
+  font-size: 14px; color: white;
+  line-height: 0.95; margin-bottom: 8px;
+  position: relative;
+}
+.mockup-phone-title .italic-gold { font-style: italic; color: #C9A658; }
+.mockup-phone-btn {
+  display: inline-block; width: fit-content;
+  background: #C9A658; color: #0A0908;
+  padding: 4px 10px; border-radius: 100px;
+  font-size: 6px; font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  position: relative;
+}
+
+.hero-visual::after {
+  content: '✦';
+  position: absolute;
+  top: 5%; right: 10%;
+  font-size: 32px;
+  color: var(--champagne);
+  opacity: 0.8;
+  animation: spark 3s ease-in-out infinite;
+}
+@keyframes spark {
+  0%, 100% { opacity: 0.7; transform: scale(1) rotate(0); }
+  50% { opacity: 1; transform: scale(1.3) rotate(180deg); }
+}
+
+/* MARQUEE */
+.hero-marquee {
+  position: absolute; bottom: 24px; left: 0; right: 0;
+  overflow: hidden; z-index: 3;
+  border-top: 1px solid rgba(212,175,124,0.2);
+  border-bottom: 1px solid rgba(212,175,124,0.2);
+  padding: 16px 0; background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(20px);
+}
+.marquee-track { display: flex; gap: 48px; animation: marquee 30s linear infinite; white-space: nowrap; width: max-content; }
+.marquee-item {
+  display: flex; align-items: center; gap: 12px;
+  font-family: 'Instrument Serif', serif;
+  font-style: italic; font-size: 18px;
+  color: rgba(255,255,255,0.7); letter-spacing: -0.01em;
+}
+.marquee-item::before { content: '✦'; color: var(--champagne); font-style: normal; }
+@keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+/* TRUST BAR */
+.trust-bar { background: var(--bg-soft); padding: 64px 0; border-bottom: 1px solid var(--border); position: relative; z-index: 2; }
+.trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.trust-item { text-align: center; padding: 0 16px; position: relative; }
+.trust-item:not(:last-child)::after { content: ''; position: absolute; right: 0; top: 20%; bottom: 20%; width: 1px; background: var(--border); }
+.trust-num { font-family: 'Instrument Serif', serif; font-size: 64px; color: var(--champagne); letter-spacing: -0.03em; line-height: 1; font-style: italic; }
+.trust-label { font-size: 11px; color: var(--text-muted); margin-top: 12px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 500; }
+
+.section { padding: 140px 0; position: relative; z-index: 2; }
+.section-header { margin-bottom: 100px; max-width: 800px; }
+.section-header.center { text-align: center; margin-left: auto; margin-right: auto; }
+.section-label {
+  display: inline-flex; align-items: center; gap: 12px;
+  color: var(--champagne); font-size: 11px;
+  letter-spacing: 0.3em; text-transform: uppercase;
+  margin-bottom: 32px; font-weight: 600;
+}
+.section-label::before { content: ''; width: 32px; height: 1px; background: var(--champagne); }
+.section-title { font-size: clamp(48px, 7vw, 100px); margin-bottom: 32px; line-height: 0.95; letter-spacing: -0.02em; }
+.section-title .italic { font-style: italic; color: var(--champagne); }
+.section-subtitle { font-size: 18px; color: var(--text-soft); line-height: 1.6; max-width: 640px; }
+.section-header.center .section-subtitle { margin-left: auto; margin-right: auto; }
+
+/* POR QUE FORGIX - NOVA SEÇÃO */
+.por-que { background: var(--bg); position: relative; overflow: hidden; }
+.por-que::before {
+  content: '';
+  position: absolute;
+  top: 10%; right: -200px;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(212,175,124,0.08) 0%, transparent 70%);
+  z-index: 0;
+}
+.por-que-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  position: relative;
+  z-index: 1;
+}
+.feature-card {
+  background: var(--bg-card);
+  padding: 48px 36px;
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.5s ease;
+}
+.feature-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--champagne), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.7s ease;
+}
+.feature-card:hover::before { transform: translateX(0); }
+.feature-card:hover {
+  background: var(--bg-elevated);
+  border-color: rgba(212,175,124,0.3);
+  transform: translateY(-8px);
+}
+.feature-number {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-size: 18px;
+  color: var(--champagne);
+  margin-bottom: 32px;
+  letter-spacing: -0.02em;
+}
+.feature-card h3 {
+  font-size: 36px;
+  margin-bottom: 20px;
+  letter-spacing: -0.02em;
+}
+.feature-card h3 .italic { font-style: italic; color: var(--champagne); }
+.feature-card p {
+  color: var(--text-soft);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* DIVISA */
+.divisa {
+  padding: 120px 0; text-align: center;
+  background: var(--bg);
+  position: relative; overflow: hidden;
+}
+.divisa::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 800px; height: 800px;
+  background: radial-gradient(circle, rgba(212,175,124,0.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+.divisa h2 {
+  font-size: clamp(40px, 7vw, 90px);
+  max-width: 1000px; margin: 0 auto;
+  padding: 0 32px; line-height: 1.05;
+  color: var(--text); position: relative; z-index: 2;
+}
+.divisa h2 .italic { font-style: italic; color: var(--champagne); }
+
+/* PORTFOLIO */
+.portfolio { background: var(--bg-soft); position: relative; }
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.portfolio-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 40px;
+  transition: all 0.5s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+.portfolio-item::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--champagne), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.7s ease;
+}
+.portfolio-item:hover::before { transform: translateX(0); }
+.portfolio-item:hover {
+  background: var(--bg-elevated);
+  border-color: rgba(212,175,124,0.3);
+  transform: translateY(-8px);
+}
+
+.portfolio-badge-exemplo {
+  position: absolute;
+  top: 24px; right: 24px;
+  background: rgba(212,175,124,0.15);
+  color: var(--champagne);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 100px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border: 1px solid rgba(212,175,124,0.3);
+  z-index: 10;
+}
+
+/* MOCKUP CONTAINERS DENTRO DO CARD */
+.portfolio-mockup-area {
+  position: relative;
+  height: 320px;
+  margin: -40px -40px 32px;
+  padding: 60px 40px 40px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Mockup 1 - Laptop (Odonto) */
+.pf-mockup-laptop {
+  width: 90%;
+  max-width: 380px;
+  aspect-ratio: 16/10;
+  position: relative;
+  background: #0A0E1A;
+  border-radius: 8px;
+  border: 2px solid rgba(212,175,124,0.2);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 0 40px rgba(212,175,124,0.1);
+  overflow: hidden;
+  transition: transform 0.5s ease;
+}
+.portfolio-item:hover .pf-mockup-laptop { transform: scale(1.03) rotate(-1deg); }
+.pf-mockup-laptop-bar {
+  height: 22px;
+  background: rgba(0,0,0,0.4);
+  display: flex; align-items: center;
+  padding: 0 10px; gap: 5px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.pf-mockup-laptop-bar span { width: 6px; height: 6px; border-radius: 50%; }
+.pf-mockup-laptop-bar span:nth-child(1) { background: #FF5F57; }
+.pf-mockup-laptop-bar span:nth-child(2) { background: #FFBD2E; }
+.pf-mockup-laptop-bar span:nth-child(3) { background: #28C840; }
+.pf-mockup-laptop-screen {
+  background: linear-gradient(135deg, #0F2942 0%, #1B3D5C 100%);
+  height: calc(100% - 22px);
+  padding: 20px 24px;
+  display: flex; flex-direction: column;
+  justify-content: flex-end;
+  position: relative;
+}
+.pf-mockup-laptop-screen::before {
+  content: '';
+  position: absolute;
+  top: 50%; right: 10%;
+  transform: translate(0, -50%);
+  width: 180px; height: 180px;
+  background: radial-gradient(circle, rgba(212,175,124,0.3) 0%, transparent 60%);
+}
+.pf-mockup-title {
+  font-family: 'Instrument Serif', serif;
+  color: white;
+  font-size: 22px;
+  line-height: 0.95;
+  position: relative;
+  z-index: 1;
+}
+.pf-mockup-title .italic-cham { font-style: italic; color: var(--champagne); }
+.pf-mockup-btn {
+  display: inline-block;
+  background: white;
+  color: #0A0E1A;
+  padding: 4px 10px;
+  border-radius: 100px;
+  font-size: 7px;
+  font-weight: 600;
+  margin-top: 10px;
+  width: fit-content;
+  position: relative;
+  z-index: 1;
+}
+
+/* Mockup 2 - Tablet (Trattoria) */
+.pf-mockup-tablet {
+  width: 200px;
+  height: 280px;
+  background: var(--bg);
+  border-radius: 16px;
+  border: 2px solid rgba(212,175,124,0.2);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 0 40px rgba(177,78,63,0.15);
+  overflow: hidden;
+  transform: rotate(-3deg);
+  transition: transform 0.5s ease;
+}
+.portfolio-item:hover .pf-mockup-tablet { transform: rotate(-3deg) scale(1.03) translateY(-5px); }
+.pf-mockup-tablet-screen {
+  height: 100%;
+  background: linear-gradient(135deg, #1A0F0A 0%, #2A1C15 100%);
+  padding: 20px 20px 18px;
+  display: flex; flex-direction: column;
+  justify-content: flex-end;
+  position: relative;
+}
+.pf-mockup-tablet-screen::before {
+  content: '';
+  position: absolute;
+  top: 40%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%; height: 80%;
+  background: radial-gradient(circle, rgba(177,78,63,0.35) 0%, transparent 70%);
+}
+.pf-mockup-tablet-title {
+  font-family: 'Instrument Serif', serif;
+  color: white;
+  font-size: 22px;
+  line-height: 0.95;
+  position: relative;
+  z-index: 1;
+}
+.pf-mockup-tablet-title .italic-tc { font-style: italic; color: #B14E3F; }
+.pf-mockup-tablet-btn {
+  display: inline-block;
+  background: #B14E3F;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 100px;
+  font-size: 7px;
+  font-weight: 600;
+  margin-top: 10px;
+  width: fit-content;
+  position: relative;
+  z-index: 1;
+}
+
+/* Mockup 3 - Phone (Navalha) */
+.pf-mockup-phone {
+  width: 150px;
+  height: 300px;
+  background: #0A0908;
+  border-radius: 24px;
+  border: 2px solid rgba(212,175,124,0.2);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 0 40px rgba(201,166,88,0.2);
+  overflow: hidden;
+  position: relative;
+  transform: rotate(3deg);
+  transition: transform 0.5s ease;
+}
+.portfolio-item:hover .pf-mockup-phone { transform: rotate(3deg) scale(1.03) translateY(-5px); }
+.pf-mockup-phone::before {
+  content: '';
+  position: absolute;
+  top: 6px; left: 50%;
+  transform: translateX(-50%);
+  width: 40px; height: 5px;
+  background: #000;
+  border-radius: 100px;
+  z-index: 3;
+}
+.pf-mockup-phone-screen {
+  height: 100%;
+  background: linear-gradient(180deg, #0A0908 0%, #1A1816 100%);
+  padding: 24px 16px 16px;
+  display: flex; flex-direction: column;
+  justify-content: flex-end;
+  position: relative;
+}
+.pf-mockup-phone-screen::before {
+  content: '';
+  position: absolute;
+  top: 30%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%; height: 80%;
+  background: radial-gradient(circle, rgba(201,166,88,0.3) 0%, transparent 70%);
+}
+.pf-mockup-phone-title {
+  font-family: 'Instrument Serif', serif;
+  color: white;
+  font-size: 16px;
+  line-height: 0.95;
+  position: relative;
+  z-index: 1;
+}
+.pf-mockup-phone-title .italic-gold { font-style: italic; color: #C9A658; }
+.pf-mockup-phone-btn {
+  display: inline-block;
+  background: #C9A658;
+  color: #0A0908;
+  padding: 4px 10px;
+  border-radius: 100px;
+  font-size: 7px;
+  font-weight: 600;
+  margin-top: 8px;
+  width: fit-content;
+  position: relative;
+  z-index: 1;
+}
+
+/* Mockup 4 - Dual Display (Forja - laptop + phone juntos) */
+.pf-mockup-dual {
+  display: flex; align-items: center;
+  gap: 16px;
+  position: relative;
+}
+.pf-mockup-dual .pf-mockup-laptop {
+  width: 260px;
+  background: #0A0A0A;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 0 40px rgba(255,107,26,0.15);
+}
+.pf-mockup-dual .pf-mockup-laptop .pf-mockup-laptop-screen {
+  background: linear-gradient(135deg, #0A0A0A 0%, #1A1A1A 100%);
+}
+.pf-mockup-dual .pf-mockup-laptop .pf-mockup-laptop-screen::before {
+  background: radial-gradient(circle, rgba(255,107,26,0.3) 0%, transparent 60%);
+}
+.pf-mockup-dual .pf-mockup-title .italic-cham { color: #FF6B1A; }
+.pf-mockup-dual .pf-mockup-btn { background: #FF6B1A; color: #0A0A0A; }
+.pf-mockup-dual .mini-phone {
+  width: 80px;
+  height: 160px;
+  background: #0A0A0A;
+  border-radius: 14px;
+  border: 2px solid rgba(255,107,26,0.2);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+  overflow: hidden;
+  position: relative;
+  transform: rotate(8deg);
+  transition: transform 0.5s ease;
+}
+.portfolio-item:hover .pf-mockup-dual .mini-phone { transform: rotate(8deg) translateY(-8px); }
+.pf-mockup-dual .mini-phone::before {
+  content: '';
+  position: absolute;
+  top: 4px; left: 50%;
+  transform: translateX(-50%);
+  width: 24px; height: 3px;
+  background: #000;
+  border-radius: 100px;
+  z-index: 3;
+}
+.mini-phone-screen {
+  height: 100%;
+  background: linear-gradient(180deg, #0A0A0A 0%, #1A1A1A 100%);
+  padding: 14px 8px 8px;
+  display: flex; flex-direction: column;
+  justify-content: flex-end;
+  position: relative;
+}
+.mini-phone-screen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 70%, rgba(255,107,26,0.3) 0%, transparent 60%);
+}
+.mini-phone-title {
+  font-family: 'Instrument Serif', serif;
+  color: white;
+  font-size: 9px;
+  line-height: 0.95;
+  position: relative;
+  z-index: 1;
+}
+.mini-phone-title .italic-or { font-style: italic; color: #FF6B1A; }
+.mini-phone-btn {
+  display: inline-block;
+  background: #FF6B1A;
+  color: #0A0A0A;
+  padding: 2px 6px;
+  border-radius: 100px;
+  font-size: 5px;
+  font-weight: 600;
+  margin-top: 5px;
+  width: fit-content;
+  position: relative;
+  z-index: 1;
+}
+
+.portfolio-content { padding: 0 4px; }
+.portfolio-header {
+  display: flex; justify-content: space-between;
+  align-items: baseline; gap: 16px;
+  margin-bottom: 12px;
+}
+.portfolio-content h3 {
+  font-size: 36px; letter-spacing: -0.02em;
+}
+.portfolio-content h3 .italic { font-style: italic; color: var(--champagne); }
+.portfolio-year {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px; color: var(--text-muted);
+  letter-spacing: 0.3em; font-weight: 400;
+  white-space: nowrap;
+}
+.portfolio-desc {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic; font-size: 18px;
+  color: var(--text-soft);
+  margin-bottom: 20px; line-height: 1.5;
+}
+.portfolio-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.portfolio-tag {
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  color: var(--text-soft);
+  font-size: 10px; font-weight: 500;
+  padding: 6px 14px; border-radius: 100px;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  transition: all 0.3s ease;
+}
+.portfolio-item:hover .portfolio-tag {
+  border-color: var(--champagne);
+  color: var(--text);
+}
+
+.portfolio-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  color: var(--champagne);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: gap 0.3s ease;
+}
+.portfolio-link:hover { gap: 14px; }
+
+/* PLANOS */
+.planos { background: var(--bg); position: relative; overflow: hidden; }
+.planos::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: -200px;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(212,175,124,0.08) 0%, transparent 70%);
+  z-index: 0;
+}
+.planos-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; max-width: 900px; margin: 0 auto; position: relative; z-index: 1; }
+.plano {
+  background: var(--bg-card); padding: 48px 36px;
+  border: 1px solid var(--border);
+  transition: all 0.4s ease;
+  position: relative; display: flex; flex-direction: column;
+  overflow: hidden;
+}
+.plano:hover { transform: translateY(-8px); border-color: var(--champagne); }
+.plano.featured {
+  background: linear-gradient(180deg, rgba(212,175,124,0.08) 0%, var(--bg-card) 50%);
+  border-color: var(--champagne);
+}
+.plano.featured::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--champagne);
+}
+.plano-badge {
+  position: absolute; top: -14px; left: 50%;
+  transform: translateX(-50%);
+  background: var(--champagne); color: var(--bg);
+  padding: 6px 18px; border-radius: 100px;
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  box-shadow: 0 4px 16px rgba(212,175,124,0.4);
+}
+.plano-name {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px; color: var(--champagne);
+  text-transform: uppercase; letter-spacing: 0.25em;
+  margin-bottom: 12px; font-weight: 600;
+}
+.plano-title {
+  font-family: 'Instrument Serif', serif;
+  font-size: 40px; letter-spacing: -0.02em;
+  margin-bottom: 16px; color: var(--text);
+}
+.plano-title .italic { font-style: italic; color: var(--champagne); }
+.plano-desc { color: var(--text-soft); font-size: 14px; line-height: 1.5; margin-bottom: 32px; min-height: 42px; }
+.plano-price-block { padding: 24px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 32px; }
+.plano-price-main { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+.plano-currency { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 22px; color: var(--text-soft); }
+.plano-price { font-family: 'Instrument Serif', serif; font-size: 80px; color: var(--text); letter-spacing: -0.02em; line-height: 1; }
+.plano.featured .plano-price { color: var(--champagne); font-style: italic; }
+.plano-period { font-size: 12px; color: var(--text-muted); margin-top: 8px; letter-spacing: 0.05em; }
+
+/* Setup + Mensal price model */
+.plano-pricing { padding: 24px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 32px; }
+.plano-price-tier { padding: 4px 0; }
+.plano-price-label {
+  font-family: 'Inter', monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+.plano-price-tier .plano-price-main { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+.plano-price-tier .plano-currency { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 20px; color: var(--text-soft); }
+.plano-price-tier .plano-price-value {
+  font-family: 'Instrument Serif', serif;
+  font-size: 56px;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.plano.featured .plano-price-tier.is-monthly .plano-price-value { color: var(--champagne); font-style: italic; }
+.plano-price-sublabel { font-size: 12px; color: var(--text-muted); margin-top: 6px; letter-spacing: 0.04em; }
+.plano-price-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 14px 0;
+  position: relative;
+}
+.plano-price-divider::before,
+.plano-price-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.plano-price-divider span {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-size: 22px;
+  color: var(--champagne);
+  padding: 0 16px;
+  line-height: 1;
+}
+.plano-features { list-style: none; margin-bottom: 32px; flex-grow: 1; }
+.plano-features li { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; color: var(--text-soft); font-size: 14px; line-height: 1.5; }
+.plano-features li::before {
+  content: '✓'; color: var(--champagne);
+  font-weight: 700; flex-shrink: 0;
+  width: 20px; height: 20px;
+  background: rgba(212,175,124,0.15);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px;
+}
+.plano-cta {
+  width: 100%; padding: 16px; background: transparent;
+  color: var(--text); border: 1px solid var(--border-strong);
+  font-weight: 600; font-size: 12px;
+  cursor: pointer; transition: all 0.3s;
+  font-family: inherit; text-decoration: none;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  border-radius: 100px;
+}
+.plano-cta:hover { background: var(--bg-elevated); border-color: var(--champagne); color: var(--champagne); }
+.plano.featured .plano-cta { background: var(--champagne); color: var(--bg); border-color: var(--champagne); }
+.plano.featured .plano-cta:hover { background: var(--champagne-bright); border-color: var(--champagne-bright); box-shadow: 0 8px 24px rgba(212,175,124,0.4); }
+.plano-guarantee {
+  margin-top: 16px; text-align: center;
+  font-size: 11px; color: var(--text-muted);
+  letter-spacing: 0.15em; text-transform: uppercase; font-weight: 500;
+}
+.plano-tco {
+  background: rgba(212,175,124,0.06);
+  border: 1px solid rgba(212,175,124,0.15);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+  text-align: center;
+}
+.plano-tco-label {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+.plano-tco-value {
+  display: block;
+  font-family: 'Instrument Serif', serif;
+  font-size: 32px;
+  color: var(--champagne);
+  font-style: italic;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.plano-tco-sub {
+  display: block;
+  font-size: 12px;
+  color: var(--text-soft);
+}
+
+/* FAQ */
+.faq { background: var(--bg); position: relative; }
+.faq-list { max-width: 800px; margin: 0 auto; }
+.faq-item {
+  border-bottom: 1px solid var(--border);
+  padding: 0;
+}
+.faq-item:first-child { border-top: 1px solid var(--border); }
+.faq-question {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+  text-align: left;
+  padding: 24px 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  transition: color 0.3s;
+}
+.faq-question:hover { color: var(--champagne); }
+.faq-icon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--champagne);
+  font-family: 'Instrument Serif', serif;
+  font-size: 24px;
+  font-style: italic;
+  line-height: 1;
+  transition: transform 0.4s cubic-bezier(0.7, 0, 0.3, 1);
+}
+.faq-item.open .faq-icon { transform: rotate(45deg); }
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s cubic-bezier(0.7, 0, 0.3, 1);
+}
+.faq-item.open .faq-answer { max-height: 400px; }
+.faq-answer-inner {
+  padding: 0 0 28px 0;
+  color: var(--text-soft);
+  font-size: 15px;
+  line-height: 1.7;
+  max-width: 90%;
+}
+
+/* PROCESSO */
+.processo { background: var(--bg-soft); }
+.processo-list { max-width: 900px; margin: 0 auto; }
+.processo-item {
+  display: flex; align-items: center;
+  padding: 40px 0;
+  border-bottom: 1px solid var(--border);
+  gap: 48px;
+  transition: padding 0.4s ease;
+}
+.processo-item:last-child { border-bottom: none; }
+.processo-item:hover { padding-left: 24px; }
+.processo-number {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-size: 72px; color: var(--champagne);
+  min-width: 120px; line-height: 1;
+}
+.processo-info { flex: 1; }
+.processo-info h3 {
+  font-size: 40px; margin-bottom: 8px;
+  letter-spacing: -0.02em;
+}
+.processo-info p {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic; font-size: 18px;
+  color: var(--text-soft); line-height: 1.5;
+}
+
+/* CTA CINEMA */
+.cta-cinema {
+  position: relative; min-height: 80vh;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center; overflow: hidden; padding: 100px 0;
+}
+.cta-cinema-bg {
+  position: absolute; inset: 0;
+  background-image: url('https://images.pexels.com/photos/3568518/pexels-photo-3568518.jpeg?auto=compress&cs=tinysrgb&w=1600');
+  background-size: cover; background-position: center;
+  filter: brightness(0.3) saturate(0.7);
+  z-index: 0;
+  animation: hero-zoom 30s ease-in-out infinite alternate;
+}
+.cta-cinema-overlay {
+  position: absolute; inset: 0;
+  background: 
+    linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.9) 100%),
+    radial-gradient(circle at center, rgba(212,175,124,0.15) 0%, transparent 60%);
+  z-index: 1;
+}
+.cta-cinema .container { position: relative; z-index: 2; }
+.cta-cinema h2 { font-size: clamp(56px, 9vw, 140px); color: var(--text); margin-bottom: 32px; line-height: 0.95; letter-spacing: -0.03em; }
+.cta-cinema h2 .italic { font-style: italic; color: var(--champagne); }
+.cta-cinema p { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 22px; color: var(--text-soft); margin-bottom: 48px; max-width: 600px; margin-left: auto; margin-right: auto; }
+
+/* CONTATO */
+.contato { background: var(--bg); }
+.contato-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+.contato-info h2 { font-size: clamp(40px, 5vw, 72px); margin-bottom: 40px; }
+.contato-info h2 .italic { font-style: italic; color: var(--champagne); }
+.contato-list { list-style: none; margin-bottom: 48px; }
+.contato-list li {
+  padding: 28px 0; border-bottom: 1px solid var(--border);
+  display: flex; justify-content: space-between;
+  align-items: center; gap: 16px; flex-wrap: wrap;
+}
+.contato-list li:last-child { border-bottom: none; }
+.contato-list .label { font-size: 11px; color: var(--text-muted); letter-spacing: 0.25em; text-transform: uppercase; font-weight: 500; }
+.contato-list .value {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic; font-size: 28px;
+  color: var(--text); text-decoration: none;
+  word-break: break-word;
+}
+.contato-list .value:hover { color: var(--champagne); }
+
+.contato-cta {
+  background: var(--bg-card);
+  border: 1px solid rgba(212,175,124,0.3);
+  padding: 48px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.contato-cta::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--champagne), transparent);
+}
+.contato-cta h3 {
+  font-size: 52px; margin-bottom: 16px;
+  letter-spacing: -0.02em;
+}
+.contato-cta h3 .italic { font-style: italic; color: var(--champagne); }
+.contato-cta p {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic; font-size: 18px;
+  color: var(--text-soft);
+  margin-bottom: 32px; line-height: 1.5;
+}
+.contato-cta-buttons { display: flex; flex-direction: column; gap: 12px; }
+
+/* FOOTER */
+.footer { background: var(--bg-soft); color: var(--text); padding: 80px 0 30px; border-top: 1px solid var(--border); }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 60px; }
+.footer .logo { color: var(--text); font-size: 40px; margin-bottom: 24px; display: block; }
+.footer .logo .dot { color: var(--champagne); }
+.footer-brand p { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 18px; color: var(--text-soft); line-height: 1.6; max-width: 320px; margin-bottom: 32px; }
+.social-links { display: flex; gap: 12px; }
+.social-link { width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; color: var(--text); text-decoration: none; transition: all 0.3s; font-size: 16px; }
+.social-link:hover { background: var(--champagne); color: var(--bg); border-color: var(--champagne); transform: translateY(-2px); }
+.footer h4 { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600; color: var(--champagne); margin-bottom: 24px; text-transform: uppercase; letter-spacing: 0.25em; }
+.footer ul { list-style: none; }
+.footer ul li { margin-bottom: 14px; }
+.footer ul a { color: var(--text-soft); text-decoration: none; font-size: 14px; transition: color 0.2s; word-break: break-word; }
+.footer ul a:hover { color: var(--champagne); }
+.footer-bottom { padding-top: 30px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 12px; color: var(--text-muted); }
+.footer-bottom .made-with { font-family: 'Instrument Serif', serif; font-style: italic; }
+.footer-bottom .made-with span { color: var(--champagne); }
+
+.whatsapp-float {
+  position: fixed; bottom: 24px; right: 24px;
+  width: 60px; height: 60px;
+  background: var(--whatsapp); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: white; text-decoration: none;
+  box-shadow: 0 8px 32px rgba(37,211,102,0.4);
+  z-index: 98; transition: all 0.3s;
+  opacity: 0; pointer-events: none;
+  animation: wp-show 0.5s ease forwards;
+  animation-delay: 3.8s;
+}
+@keyframes wp-show { to { opacity: 1; pointer-events: all; } }
+.whatsapp-float:hover { transform: scale(1.1); background: var(--whatsapp-dark); }
+.whatsapp-float svg { width: 30px; height: 30px; fill: white; }
+.whatsapp-float::before { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--whatsapp); animation: pulse-ring 2s infinite; }
+@keyframes pulse-ring { 0% { transform: scale(1); opacity: 0.8; } 100% { transform: scale(1.5); opacity: 0; } }
+
+/* SCROLL ANIMATIONS */
+.fade-in { opacity: 0; transform: translateY(50px); filter: blur(8px); transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1), filter 1s ease; }
+.fade-in.visible { opacity: 1; transform: translateY(0); filter: blur(0); }
+.stagger-item { opacity: 0; transform: translateY(30px); filter: blur(6px); transition: opacity 0.7s ease, transform 0.7s ease, filter 0.7s ease; }
+.stagger-item.visible { opacity: 1; transform: translateY(0); filter: blur(0); }
+
+@media (max-width: 1024px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 80px; }
+  .hero-visual { height: 500px; max-width: 600px; margin: 0 auto; width: 100%; }
+  .por-que-grid { grid-template-columns: 1fr; max-width: 500px; margin: 0 auto; }
+  .portfolio-grid { grid-template-columns: 1fr; max-width: 600px; margin: 0 auto; }
+  .planos-grid { grid-template-columns: 1fr; max-width: 500px; }
+  .contato-grid { grid-template-columns: 1fr; gap: 60px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .trust-grid { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+  .trust-item:nth-child(2)::after { display: none; }
+  .section { padding: 100px 0; }
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .menu-toggle { display: flex; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .section { padding: 80px 0; }
+  .divisa { padding: 80px 0; }
+  .cta-cinema { min-height: 60vh; padding: 80px 0; }
+  .hero { padding: 100px 0 80px; }
+  .hero h1 { font-size: clamp(44px, 12vw, 64px); }
+  .hero-badge { margin-bottom: 32px; }
+  .hero-marquee { display: none; }
+  .hero-bg { animation: none; }
+  .cta-cinema-bg { animation: none; }
+  .hero-visual { height: 400px; }
+  .mockup-laptop { max-width: 380px; }
+  .mockup-fake-title { font-size: 20px; }
+  .mockup-tablet { width: 130px; height: 190px; left: -3%; }
+  .mockup-tablet-title { font-size: 13px; }
+  .mockup-phone { width: 100px; height: 220px; right: 0; bottom: -5%; }
+  .mockup-phone-title { font-size: 11px; }
+  .container { padding: 0 24px; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  .trust-item::after { display: none !important; }
+  .trust-num { font-size: 44px; }
+  .whatsapp-float { width: 52px; height: 52px; bottom: 16px; right: 16px; }
+  .whatsapp-float svg { width: 26px; height: 26px; }
+  .processo-item { flex-wrap: wrap; gap: 16px; }
+  .processo-number { min-width: 60px; font-size: 48px; }
+  .processo-info h3 { font-size: 28px; }
+  .contato-cta { padding: 32px 24px; }
+  .contato-cta h3 { font-size: 40px; }
+  .contato-list .value { font-size: 20px; }
+  .portfolio-item { padding: 24px; }
+  .portfolio-mockup-area { margin: -24px -24px 24px; padding: 50px 20px 30px; height: 280px; }
+  .pf-mockup-laptop { max-width: 280px; }
+  .pf-mockup-dual { flex-direction: column; gap: 8px; }
+  .pf-mockup-dual .pf-mockup-laptop { width: 220px; }
+  .pf-mockup-dual .mini-phone { transform: rotate(0); }
+  .feature-card { padding: 36px 28px; }
+  .feature-card h3 { font-size: 28px; }
+}
+</style>
+</head>
+<body class="intro-loading">
+
+<!-- INTRO -->
+<div class="intro-overlay" id="introOverlay">
+  <div class="intro-content">
+    <div class="intro-logo">
+      <span>F</span><span>o</span><span>r</span><span>g</span><span>i</span><span>x</span>
+      <span class="intro-dot">.</span>
+    </div>
+    <div class="intro-tagline">Design Studio</div>
+  </div>
+  <div class="intro-loader"></div>
+</div>
+
+<!-- SCROLL PROGRESS -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- CURSOR GLOW -->
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-wrap">
+    <a href="#" class="logo">Forgix<span class="dot">.</span></a>
+    <ul class="nav-links">
+      <li><a href="#porque">Por que</a></li>
+      <li><a href="#portfolio">Portfólio</a></li>
+      <li><a href="#planos">Planos</a></li>
+      <li><a href="#processo">Como funciona</a></li>
+      <li><a href="https://wa.me/5519988223475?text=Ol%C3%A1!%20Tenho%20interesse%20em%20criar%20um%20site%20com%20a%20Forgix." class="nav-cta" target="_blank">Criar site</a></li>
+    </ul>
+    <button class="menu-toggle" id="menuToggle"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="#porque">Por que</a></li>
+    <li><a href="#portfolio">Portfólio</a></li>
+    <li><a href="#planos">Planos</a></li>
+    <li><a href="#processo">Como funciona</a></li>
+    <li><a href="https://wa.me/5519988223475?text=Ol%C3%A1!%20Tenho%20interesse%20em%20criar%20um%20site%20com%20a%20Forgix." class="nav-cta" target="_blank">Criar site</a></li>
+  </ul>
+</div>
+
+<!-- HERO CINEMATOGRÁFICO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-vignette"></div>
+  
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-grid">
+        <div class="hero-text">
+          <span class="hero-badge"><span class="dot"></span>Design Studio</span>
+          <h1>Sites que<br>vendem por<br><span class="italic">você.</span></h1>
+          <p class="hero-description">Criamos sites premium para clínicas, restaurantes, barbearias e negócios locais. Design cinematográfico, mensalidade fixa, sem dor de cabeça.</p>
+          <div class="hero-cta">
+            <a href="https://wa.me/5519988223475?text=Ol%C3%A1!%20Tenho%20interesse%20em%20criar%20um%20site%20com%20a%20Forgix." class="btn btn-primary" target="_blank">Quero meu site →</a>
+            <a href="#portfolio" class="btn btn-outline">Ver portfólio</a>
+          </div>
+          <div class="hero-guarantee">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M9 12l2 2 4-4"/>
+              <circle cx="12" cy="12" r="10"/>
+            </svg>
+            <span>Não gostou nos primeiros 7 dias? Devolvemos 100% do setup.</span>
+          </div>
+        </div>
+        
+        <div class="hero-visual">
+          <div class="mockup-tablet">
+            <div class="mockup-tablet-content">
+              <span class="mockup-tablet-badge">Cucina Italiana</span>
+              <div class="mockup-tablet-title">O sabor da<br>Itália em cada<br><span class="italic-tc">garfada.</span></div>
+              <div class="mockup-tablet-btn">Reservar mesa →</div>
+            </div>
+          </div>
+
+          <div class="mockup-laptop">
+            <div class="mockup-laptop-screen">
+              <div class="mockup-bar">
+                <div class="mockup-dot"></div>
+                <div class="mockup-dot"></div>
+                <div class="mockup-dot"></div>
+                <div class="mockup-url">odontovita.forgix.com</div>
+              </div>
+              <div class="mockup-content">
+                <div class="mockup-fake-content">
+                  <span class="mockup-fake-badge">Odontologia Premium</span>
+                  <div class="mockup-fake-title">Onde cada sorriso<br>é <span class="italic-cham">único.</span></div>
+                  <div class="mockup-fake-desc">Há mais de 12 anos cuidamos do que mais importa.</div>
+                  <div class="mockup-fake-btns">
+                    <div class="mockup-fake-btn mockup-fake-btn-primary">Agendar →</div>
+                    <div class="mockup-fake-btn mockup-fake-btn-outline">Tratamentos</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="mockup-phone">
+            <div class="mockup-phone-content">
+              <span class="mockup-phone-badge">Barbearia</span>
+              <div class="mockup-phone-title">Ritual de<br><span class="italic-gold">cavalheiro.</span></div>
+              <div class="mockup-phone-btn">Agendar →</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="hero-marquee">
+    <div class="marquee-track">
+      <span class="marquee-item">UX Strategy</span>
+      <span class="marquee-item">Web Design</span>
+      <span class="marquee-item">Web Development</span>
+      <span class="marquee-item">Copywriting</span>
+      <span class="marquee-item">100% Responsivo</span>
+      <span class="marquee-item">WhatsApp Integrado</span>
+      <span class="marquee-item">UX Strategy</span>
+      <span class="marquee-item">Web Design</span>
+      <span class="marquee-item">Web Development</span>
+      <span class="marquee-item">Copywriting</span>
+      <span class="marquee-item">100% Responsivo</span>
+      <span class="marquee-item">WhatsApp Integrado</span>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<section class="trust-bar">
+  <div class="container">
+    <div class="trust-grid">
+      <div class="trust-item"><div class="trust-num">15+</div><div class="trust-label">Sites entregues</div></div>
+      <div class="trust-item"><div class="trust-num">3</div><div class="trust-label">Dias úteis entrega</div></div>
+      <div class="trust-item"><div class="trust-num">100%</div><div class="trust-label">Responsivo</div></div>
+      <div class="trust-item"><div class="trust-num">4.9★</div><div class="trust-label">Satisfação clientes</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DIVISA 1 -->
+<div class="divisa">
+  <h2>Mais que um site.<br><span class="italic">Uma vitrine digital.</span></h2>
+</div>
+
+<!-- POR QUE FORGIX -->
+<section class="section por-que" id="porque">
+  <div class="container">
+    <div class="section-header center">
+      <span class="section-label">Por que Forgix</span>
+      <h2 class="section-title">O que nos faz<br><span class="italic">diferentes.</span></h2>
+      <p class="section-subtitle">Não somos só mais uma agência. Cuidamos do seu site como se fosse nosso negócio.</p>
+    </div>
+
+    <div class="por-que-grid">
+      <div class="feature-card stagger-item">
+        <div class="feature-number">01</div>
+        <h3>Design <span class="italic">único</span></h3>
+        <p>Cada site é criado do zero, com identidade própria para o seu nicho. Nada de template genérico que toda academia/clínica do bairro usa.</p>
+      </div>
+
+      <div class="feature-card stagger-item">
+        <div class="feature-number">02</div>
+        <h3>Mensalidade <span class="italic">fixa</span></h3>
+        <p>Sem surpresas. Sem fidelidade. Sem multa. Você paga uma mensalidade simples e tem alterações inclusas todo mês. Cancele quando quiser.</p>
+      </div>
+
+      <div class="feature-card stagger-item">
+        <div class="feature-number">03</div>
+        <h3>Entrega <span class="italic">rápida</span></h3>
+        <p>Em 3 a 5 dias úteis seu site está no ar. Hospedagem profissional, domínio incluso, SSL ativado. Pronto pra vender desde o primeiro dia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIVISA 2 -->
+<div class="divisa">
+  <h2><span class="italic">Veja na prática.</span><br>Sites criados para inspirar.</h2>
+</div>
+
+<!-- PORTFOLIO -->
+<section class="section portfolio" id="portfolio">
+  <div class="container">
+    <div class="section-header center">
+      <span class="section-label">Portfólio</span>
+      <h2 class="section-title">Trabalhos<br><span class="italic">recentes</span></h2>
+      <p class="section-subtitle">Sites criados como exemplo dos diferentes nichos que atendemos. Cada negócio, uma identidade única.</p>
+    </div>
+
+    <div class="portfolio-grid">
+      <!-- ODONTO VITA - Laptop -->
+      <a href="https://odontovita.netlify.app/" target="_blank" class="portfolio-item stagger-item" style="text-decoration: none; color: inherit;">
+        <div class="portfolio-badge-exemplo">Exemplo</div>
+        <div class="portfolio-mockup-area">
+          <div class="pf-mockup-laptop">
+            <div class="pf-mockup-laptop-bar">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="pf-mockup-laptop-screen">
+              <div class="pf-mockup-title">Onde cada<br>sorriso é<br><span class="italic-cham">único.</span></div>
+              <div class="pf-mockup-btn">Agendar →</div>
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-content">
+          <div class="portfolio-header">
+            <h3>Odonto <span class="italic">Vita</span></h3>
+            <span class="portfolio-year">2026</span>
+          </div>
+          <p class="portfolio-desc">Clínica odontológica premium com cara de hospital de luxo.</p>
+          <div class="portfolio-tags">
+            <span class="portfolio-tag">Web Design</span>
+            <span class="portfolio-tag">UX Strategy</span>
+            <span class="portfolio-tag">Development</span>
+          </div>
+          <span class="portfolio-link">Ver site ao vivo →</span>
+        </div>
+      </a>
+
+      <!-- FORJA FITNESS - Dual Display -->
+      <a href="https://forjanet.netlify.app/" target="_blank" class="portfolio-item stagger-item" style="text-decoration: none; color: inherit;">
+        <div class="portfolio-badge-exemplo">Exemplo</div>
+        <div class="portfolio-mockup-area">
+          <div class="pf-mockup-dual">
+            <div class="pf-mockup-laptop">
+              <div class="pf-mockup-laptop-bar">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="pf-mockup-laptop-screen">
+                <div class="pf-mockup-title">Onde corpos<br>são<br><span class="italic-cham">forjados.</span></div>
+                <div class="pf-mockup-btn">7 dias grátis →</div>
+              </div>
+            </div>
+            <div class="mini-phone">
+              <div class="mini-phone-screen">
+                <div class="mini-phone-title">Seu corpo<br><span class="italic-or">agradece.</span></div>
+                <div class="mini-phone-btn">Começar</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-content">
+          <div class="portfolio-header">
+            <h3>Forja <span class="italic">Fitness</span></h3>
+            <span class="portfolio-year">2026</span>
+          </div>
+          <p class="portfolio-desc">Academia premium com energia, performance e atendimento humanizado.</p>
+          <div class="portfolio-tags">
+            <span class="portfolio-tag">Web Design</span>
+            <span class="portfolio-tag">Copywriting</span>
+            <span class="portfolio-tag">Development</span>
+          </div>
+          <span class="portfolio-link">Ver site ao vivo →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- DIVISA 3 -->
+<div class="divisa">
+  <h2><span class="italic">Sem dor de cabeça,</span><br>sem surpresas no boleto.</h2>
+</div>
+
+<!-- PLANOS -->
+<section class="section planos" id="planos">
+  <div class="container">
+    <div class="section-header center">
+      <span class="section-label">Investimento</span>
+      <h2 class="section-title">Planos<br><span class="italic">mensais</span></h2>
+      <p class="section-subtitle">Setup único e mensalidade fixa. Sem fidelidade, sem multa. Você fica porque vale a pena.</p>
+    </div>
+
+    <div class="planos-grid">
+      <div class="plano stagger-item">
+        <div class="plano-name">Plano Essencial</div>
+        <h3 class="plano-title">Site <span class="italic">essencial</span></h3>
+        <p class="plano-desc">Perfeito pra começar com presença digital profissional.</p>
+        <div class="plano-pricing">
+          <div class="plano-price-tier is-setup">
+            <div class="plano-price-label">Setup único</div>
+            <div class="plano-price-main"><span class="plano-currency">R$</span><span class="plano-price-value">497</span></div>
+            <div class="plano-price-sublabel">pagamento único</div>
+          </div>
+          <div class="plano-price-divider"><span>+</span></div>
+          <div class="plano-price-tier is-monthly">
+            <div class="plano-price-label">Mensalidade</div>
+            <div class="plano-price-main"><span class="plano-currency">R$</span><span class="plano-price-value">97</span></div>
+            <div class="plano-price-sublabel">por mês · sem fidelidade</div>
+          </div>
+        </div>
+        <div class="plano-tco">
+          <span class="plano-tco-label">Total no 1º ano</span>
+          <span class="plano-tco-value">R$ 1.661</span>
+          <span class="plano-tco-sub">≈ R$ 138/mês com setup diluído</span>
+        </div>
+        <ul class="plano-features">
+          <li>Site one-page profissional</li>
+          <li>Design exclusivo Forgix</li>
+          <li>100% responsivo (mobile-first)</li>
+          <li>WhatsApp integrado e flutuante</li>
+          <li>Hospedagem e domínio inclusos</li>
+          <li>2 alterações por mês</li>
+          <li>Entrega em 7 dias úteis</li>
+          <li>Suporte por WhatsApp</li>
+        </ul>
+        <a href="https://wa.me/5519988223475?text=Ol%C3%A1!%20Tenho%20interesse%20no%20Plano%20Essencial%20da%20Forgix%20%28R%24497%20setup%20%2B%20R%2497%2Fm%C3%AAs%29" class="plano-cta" target="_blank">Quero esse</a>
+        <div class="plano-guarantee">Sem fidelidade · Cancela quando quiser</div>
+      </div>
+
+      <div class="plano featured stagger-item">
+        <div class="plano-badge">Mais Vendido</div>
+        <div class="plano-name">Plano Profissional</div>
+        <h3 class="plano-title">Site <span class="italic">completo</span></h3>
+        <p class="plano-desc">Para quem quer máximo resultado e ferramentas profissionais.</p>
+        <div class="plano-pricing">
+          <div class="plano-price-tier is-setup">
+            <div class="plano-price-label">Setup único</div>
+            <div class="plano-price-main"><span class="plano-currency">R$</span><span class="plano-price-value">697</span></div>
+            <div class="plano-price-sublabel">pagamento único</div>
+          </div>
+          <div class="plano-price-divider"><span>+</span></div>
+          <div class="plano-price-tier is-monthly">
+            <div class="plano-price-label">Mensalidade</div>
+            <div class="plano-price-main"><span class="plano-currency">R$</span><span class="plano-price-value">147</span></div>
+            <div class="plano-price-sublabel">por mês · sem fidelidade</div>
+          </div>
+        </div>
+        <div class="plano-tco">
+          <span class="plano-tco-label">Total no 1º ano</span>
+          <span class="plano-tco-value">R$ 2.461</span>
+          <span class="plano-tco-sub">≈ R$ 205/mês com setup diluído</span>
+        </div>
+        <ul class="plano-features">
+          <li>Tudo do Essencial +</li>
+          <li>Sistema de agendamento integrado</li>
+          <li>Até 8 seções com galeria/portfólio</li>
+          <li>SEO avançado + Google Analytics</li>
+          <li>Integração Instagram (feed)</li>
+          <li>4 alterações por mês</li>
+          <li>Entrega em 5 dias úteis</li>
+          <li>Suporte prioritário</li>
+        </ul>
+        <a href="https://wa.me/5519988223475?text=Ol%C3%A1!%20Tenho%20interesse%20no%20Plano%20Profissional%20da%20Forgix%20%28R%24697%20setup%20%2B%20R%24147%2Fm%C3%AAs%29" class="plano-cta" target="_blank">Quero esse</a>
+        <div class="plano-guarantee">Sem fidelidade · Cancela quando quiser</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq" id="faq">
+  <div class="container">
+    <div class="section-header center">
+      <span class="section-label">Dúvidas</span>
+      <h2 class="section-title">Perguntas<br><span class="italic">frequentes</span></h2>
+      <p class="section-subtitle">Tudo o que você quer saber antes de fechar.</p>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item stagger-item">
+        <button class="faq-question" type="button">
+          <span>Por que setup + mensalidade?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            O setup cobre a criação do seu site: estratégia, design exclusivo, desenvolvimento e publicação. É um trabalho único e pesado, feito uma vez. A mensalidade cobre o que mantém o site vivo: hospedagem, domínio, manutenção, segurança, alterações mensais e suporte. Modelo justo: você paga pelo que recebe, sem surpresas.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item stagger-item">
+        <button class="faq-question" type="button">
+          <span>E se eu cancelar a mensalidade?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            Sem fidelidade, sem multa. Você cancela quando quiser pelo WhatsApp. Seu site sai do ar 30 dias após o cancelamento. Se quiser ficar com os arquivos do site para hospedar por conta própria, oferecemos a opção de compra do código por R$ 1.997 (valor único).
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item stagger-item">
+        <button class="faq-question" type="button">
+          <span>Quanto tempo demora pra entregar?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            Plano Essencial: 7 dias úteis após o briefing aprovado. Plano Profissional: 5 dias úteis (entrega prioritária). O cronômetro começa quando você aprova o briefing inicial e envia os materiais (textos, fotos, logo). Se você atrasar nesse envio, o prazo se ajusta proporcionalmente.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item stagger-item">
+        <button class="faq-question" type="button">
+          <span>Aceita parcelar?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            Sim. O setup pode ser parcelado em até 3x sem juros no cartão. A mensalidade é cobrada via Pix ou boleto recorrente. Para empresas com CNPJ, emitimos nota fiscal de serviço.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESSO -->
+<section class="section processo" id="processo">
+  <div class="container">
+    <div class="section-header center">
+      <span class="section-label">Como funciona</span>
+      <h2 class="section-title">Simples<br><span class="italic">e direto</span></h2>
+      <p class="section-subtitle">Do briefing à entrega, todo o processo pensado para ser rápido e sem complicação.</p>
+    </div>
+
+    <div class="processo-list">
+      <div class="processo-item stagger-item">
+        <div class="processo-number">01</div>
+        <div class="processo-info">
+          <h3>Briefing rápido</h3>
+          <p>Conversa de 15 minutos pelo WhatsApp para entender seu negócio, suas cores e seu público.</p>
+        </div>
+      </div>
+
+      <div class="processo-item stagger-item">
+        <div class="processo-number">02</div>
+        <div class="processo-info">
+          <h3>Criação do site</h3>
+          <p>Em 3 a 5 dias úteis criamos seu site com design único da Forgix, no nicho do seu negócio.</p>
+        </div>
+      </div>
+
+      <div class="processo-item stagger-item">
+        <div class="processo-number">03</div>
+        <div class="processo-info">
+          <h3>Ajustes finais</h3>
+          <p>Você revisa, pede ajustes e aprova. Refinamos até ficar do jeito que você imaginou.</p>
+        </div>
+      </div>
+
+      <div class="processo-item stagger-item">
+        <div class="processo-number">04</div>
+        <div class="processo-info">
+          <h3>Publicação online</h3>
+          <p>Subimos seu site no ar com hospedagem profissional e SSL. Pronto para receber clientes.</p>
+        </div>
+      </div>
+
+      <div class="processo-item stagger-item">
+        <div class="processo-number">05</div>
+        <div class="processo-info">
+          <h3>Suporte mensal</h3>
+          <p>Alterações inclusas todo mês. Mude preços, fotos, textos sempre que quiser. Sem custo extra.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA CINEMA -->
+<section class="cta-cinema">
+  <div class="cta-cinema-bg"></div>
+  <div class="cta-cinema-overlay"></div>
+  <div class="container">
+    <h2>Seu negócio<br>merece um site<br><span class="italic">à altura.</span></h2>
+    <p>Fale com a gente pelo WhatsApp. Sem compromisso, sem pressão. Só um papo pra entender se faz sentido.</p>
+    <a href="https://wa.me/5519988223475?text=Ol%C3%A1!%20Tenho%20interesse%20em%20criar%20um%20site%20com%20a%20Forgix." class="btn btn-whatsapp" target="_blank">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/></svg>
+      Falar pelo WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="section contato" id="contato">
+  <div class="container">
+    <div class="contato-grid">
+      <div class="contato-info fade-in">
+        <span class="section-label">Vamos conversar</span>
+        <h2>Fale com<br><span class="italic">a Forgix.</span></h2>
+        <ul class="contato-list">
+          <li>
+            <span class="label">WhatsApp</span>
+            <a href="https://wa.me/5519988223475" target="_blank" class="value">(19) 98822-3475</a>
+          </li>
+          <li>
+            <span class="label">E-mail</span>
+            <a href="mailto:forgixnet@outlook.com" class="value">forgixnet@outlook.com</a>
+          </li>
+          <li>
+            <span class="label">Atendimento</span>
+            <span class="value">Seg–Sex 9h às 18h</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="contato-cta fade-in">
+        <h3>Pronto para<br><span class="italic">começar?</span></h3>
+        <p>Resposta em até 2h durante o horário comercial. Vamos transformar seu negócio juntos.</p>
+        <div class="contato-cta-buttons">
+          <a href="https://wa.me/5519988223475?text=Ol%C3%A1!%20Tenho%20interesse%20em%20criar%20um%20site%20com%20a%20Forgix." class="btn btn-primary" target="_blank" style="width: 100%; justify-content: center;">
+            Falar pelo WhatsApp
+          </a>
+          <a href="mailto:forgixnet@outlook.com?subject=Tenho interesse em criar um site com a Forgix" class="btn btn-outline" style="width: 100%; justify-content: center;">
+            ✉ Mandar e-mail
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo">Forgix<span class="dot">.</span></a>
+        <p>Sites premium para clínicas, restaurantes e negócios locais. Mensalidade fixa, atualizações inclusas, sem dor de cabeça.</p>
+        <div class="social-links">
+          <a href="#" class="social-link">📷</a>
+          <a href="#" class="social-link">💼</a>
+          <a href="https://wa.me/5519988223475" class="social-link" target="_blank">💬</a>
+        </div>
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="#porque">Por que Forgix</a></li>
+          <li><a href="#portfolio">Portfólio</a></li>
+          <li><a href="#planos">Planos</a></li>
+          <li><a href="#processo">Como funciona</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Serviços</h4>
+        <ul>
+          <li><a href="#planos">Sites Profissionais</a></li>
+          <li><a href="#planos">Sites Premium</a></li>
+          <li><a href="#processo">Manutenção Mensal</a></li>
+          <li><a href="#portfolio">Design Custom</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="https://wa.me/5519988223475" target="_blank">(19) 98822-3475</a></li>
+          <li><a href="mailto:forgixnet@outlook.com">forgixnet@outlook.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 Forgix Design Studio. Todos os direitos reservados.</div>
+      <div class="made-with">Feito com <span>amor</span> pela Forgix</div>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/5519988223475?text=Ol%C3%A1!%20Tenho%20interesse%20em%20criar%20um%20site%20com%20a%20Forgix." class="whatsapp-float" target="_blank">
+  <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/></svg>
+</a>
+
+<script>
+window.addEventListener('load', () => {
+  document.body.classList.add('loaded');
+  const introOverlay = document.getElementById('introOverlay');
+  if (introOverlay) setTimeout(() => { introOverlay.classList.add('hidden'); document.body.classList.remove('intro-loading'); }, 3700);
+});
+
+// Cursor Glow
+const cursorGlow = document.getElementById('cursorGlow');
+if (window.matchMedia('(hover: hover)').matches) {
+  let mouseX = 0, mouseY = 0, glowX = 0, glowY = 0;
+  document.addEventListener('mousemove', (e) => { mouseX = e.clientX; mouseY = e.clientY; });
+  function animateGlow() {
+    glowX += (mouseX - glowX) * 0.1;
+    glowY += (mouseY - glowY) * 0.1;
+    cursorGlow.style.left = glowX + 'px';
+    cursorGlow.style.top = glowY + 'px';
+    requestAnimationFrame(animateGlow);
+  }
+  animateGlow();
+}
+
+const menuToggle = document.getElementById('menuToggle');
+const mobileMenu = document.getElementById('mobileMenu');
+menuToggle.addEventListener('click', () => {
+  menuToggle.classList.toggle('active');
+  mobileMenu.classList.toggle('active');
+  document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+});
+document.querySelectorAll('.mobile-menu a').forEach(link => {
+  link.addEventListener('click', () => { menuToggle.classList.remove('active'); mobileMenu.classList.remove('active'); document.body.style.overflow = ''; });
+});
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 50) navbar.classList.add('scrolled'); else navbar.classList.remove('scrolled');
+});
+const scrollProgress = document.getElementById('scrollProgress');
+window.addEventListener('scroll', () => {
+  const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+  const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  scrollProgress.style.width = (winScroll / height) * 100 + '%';
+});
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+const staggerObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const items = entry.target.parentElement.querySelectorAll('.stagger-item');
+      items.forEach((item, i) => setTimeout(() => item.classList.add('visible'), i * 100));
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.stagger-item').forEach(el => staggerObserver.observe(el));
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    const href = this.getAttribute('href');
+    if (href === '#') return;
+    const target = document.querySelector(href);
+    if (target) { e.preventDefault(); window.scrollTo({ top: target.getBoundingClientRect().top + window.pageYOffset - 80, behavior: 'smooth' }); }
+  });
+});
+
+// FAQ toggle
+document.querySelectorAll('.faq-question').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.parentElement;
+    item.classList.toggle('open');
+  });
+});
+</script>
+</body>
+</html>
